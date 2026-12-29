@@ -62,7 +62,9 @@ public class ShoppingCartController
     // the BODY should be a ShoppingCartItem - quantity is the only value that will be updated;
     // return the cart (200 OK)
     @PutMapping("/products/{productId}")
-    public ResponseEntity<ShoppingCart> updateProduct(@PathVariable int productId, @RequestBody ShoppingCartItem shoppingCartItem, Principal principal)
+    public ResponseEntity<ShoppingCart> updateProduct(@PathVariable int productId,
+                                                      @RequestBody ShoppingCartItem shoppingCartItem,
+                                                      Principal principal)
     {
         String userName = principal.getName();
         User user = userService.getByUserName(userName);
