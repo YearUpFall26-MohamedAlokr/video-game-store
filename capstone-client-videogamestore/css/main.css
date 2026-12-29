@@ -214,3 +214,357 @@ main > .content-form .cart-item
     margin-bottom: 2px !important;
 }
 
+/* ===== MODERN GAMING STORE ===== */
+
+:root {
+    --bg: #080d14;
+    --surface: #111c29;
+    --accent: #00ff88;
+    --text: #f1f5f9;
+    --muted: #a0aec0;
+}
+
+/* Website background */
+
+body {
+    background:
+            radial-gradient(
+                    ellipse at 80% 10%,
+                    rgba(0, 255, 136, 0.12),
+                    transparent 45%
+            ),
+            radial-gradient(
+                    ellipse at 10% 80%,
+                    rgba(30, 100, 255, 0.12),
+                    transparent 45%
+            ),
+            var(--bg);
+
+    color: var(--text);
+    min-height: 100vh;
+}
+
+/* Header */
+
+header {
+    background: rgba(8, 13, 20, 0.92);
+    border-bottom: 1px solid rgba(0, 255, 136, 0.25);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(16px);
+    min-height: 75px;
+}
+
+header a {
+    color: var(--text);
+    transition: color 0.2s ease;
+}
+
+header a:hover {
+    color: var(--accent);
+}
+
+/* Main layout */
+
+main {
+    display: grid;
+    grid-template-columns: 270px minmax(0, 1fr);
+    gap: 25px;
+    padding: 25px;
+    margin-top: 0;
+    height: auto;
+    min-height: 85vh;
+}
+
+/* Filters */
+
+main > .filter-box {
+    width: 100%;
+    padding: 25px;
+    background: rgba(17, 28, 41, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    height: fit-content;
+}
+
+/* Product grid */
+
+main > .content {
+    display: grid;
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+    gap: 22px;
+
+    width: 100%;
+    height: auto;
+    overflow: visible;
+}
+
+/* Product cards */
+
+.product {
+    background: linear-gradient(
+            145deg,
+            #152232,
+            #0e1723
+    );
+
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 18px;
+    padding: 18px;
+    margin: 0;
+
+    transition:
+            transform 0.25s ease,
+            box-shadow 0.25s ease,
+            border-color 0.25s ease;
+
+    overflow: hidden;
+}
+
+.product:hover {
+    transform: translateY(-6px);
+    border-color: rgba(0, 255, 136, 0.45);
+
+    box-shadow:
+            0 15px 40px rgba(0, 0, 0, 0.4),
+            0 0 25px rgba(0, 255, 136, 0.08);
+}
+
+/* Product image area */
+
+.product .photo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    height: 230px;
+    padding: 12px;
+    overflow: hidden;
+}
+
+/* Product images */
+
+.product .photo > img {
+    width: 100%;
+    height: 100%;
+    max-width: 100%;
+
+    object-fit: contain;
+
+    background: transparent;
+    border: none;
+    border-radius: 10px;
+
+    cursor: pointer;
+
+    transition: transform 0.3s ease;
+}
+
+.product:hover .photo > img {
+    transform: scale(1.05);
+}
+
+/* Price */
+
+.product .price {
+    color: var(--accent);
+    font-size: 1.4rem;
+    font-weight: 800;
+}
+
+/* Buttons */
+
+.product button,
+.product .btn-primary {
+    background: var(--accent);
+    color: #06110c;
+
+    border: none;
+    border-radius: 10px;
+
+    font-weight: 700;
+    padding: 11px 18px;
+
+    transition: all 0.2s ease;
+}
+
+.product button:hover,
+.product .btn-primary:hover {
+    background: #00d975;
+    color: #06110c;
+    transform: translateY(-2px);
+}
+
+/* Form controls */
+
+input,
+select {
+    border-radius: 8px;
+}
+
+/* Responsive layout */
+
+@media (max-width: 1100px) {
+    main > .content {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 700px) {
+    main {
+        grid-template-columns: 1fr;
+        padding: 15px;
+    }
+
+    main > .content {
+        grid-template-columns: 1fr;
+    }
+
+    main > .filter-box {
+        width: 100%;
+    }
+}
+
+
+/* ==============================
+   GAMING THEME - LOGIN MODAL
+   ============================== */
+
+/* Dark overlay */
+.modal {
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(8px);
+}
+
+/* Modal container */
+.modal-content {
+    background: linear-gradient(
+            145deg,
+            #152232,
+            #0b121c
+    );
+
+    color: #f1f5f9;
+
+    border: 1px solid rgba(0, 255, 136, 0.3);
+    border-radius: 16px;
+
+    box-shadow:
+            0 20px 60px rgba(0, 0, 0, 0.6),
+            0 0 30px rgba(0, 255, 136, 0.08);
+
+    overflow: hidden;
+}
+
+/* Modal header */
+.modal-header {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 20px 24px;
+}
+
+.modal-title {
+    color: #ffffff;
+    font-size: 1.4rem;
+    font-weight: 700;
+}
+
+/* Close button */
+.modal-header .btn-close {
+    filter: invert(1);
+    opacity: 0.8;
+}
+
+.modal-header .btn-close:hover {
+    opacity: 1;
+}
+
+/* Modal body */
+.modal-body {
+    padding: 24px;
+}
+
+/* Input fields */
+.modal input,
+.modal .form-control {
+    background: #0b1520;
+    color: #ffffff;
+
+    border: 1px solid #334155;
+    border-radius: 10px;
+
+    padding: 14px;
+
+    transition: all 0.2s ease;
+}
+
+/* Placeholder text */
+.modal input::placeholder {
+    color: #94a3b8;
+    opacity: 1;
+}
+
+/* Input focus */
+.modal input:focus,
+.modal .form-control:focus {
+    background: #101d2b;
+    color: #ffffff;
+
+    border-color: #00ff88;
+
+    box-shadow: 0 0 0 3px rgba(0, 255, 136, 0.15);
+
+    outline: none;
+}
+
+/* Footer */
+.modal-footer {
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 18px 24px;
+}
+
+/* Login button */
+.modal .btn-primary {
+    background: #00ff88;
+    color: #06110c;
+
+    border: none;
+    border-radius: 8px;
+
+    font-weight: 700;
+    padding: 10px 22px;
+}
+
+.modal .btn-primary:hover {
+    background: #00d975;
+    color: #06110c;
+}
+
+/* Cancel button */
+.modal .btn-secondary {
+    background: #263445;
+    color: #ffffff;
+
+    border: 1px solid #405166;
+    border-radius: 8px;
+
+    padding: 10px 18px;
+}
+
+.modal .btn-secondary:hover {
+    background: #35465c;
+    color: #ffffff;
+}
+
+/* Labels */
+.modal label {
+    color: #cbd5e1;
+}
+
+/* Responsive modal */
+@media (max-width: 700px) {
+    .modal-dialog {
+        width: 95%;
+        max-width: 95%;
+        margin: auto;
+    }
+}

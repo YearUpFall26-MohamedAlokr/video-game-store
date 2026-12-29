@@ -18,14 +18,14 @@ import java.util.List;
 @RestController
 @RequestMapping("categories")
 @CrossOrigin
-public class CategoriesController
+public class CategorieController
 {
     private CategoryService categoryService;
     private ProductService productService;
 
 
     // create an Autowired constructor to inject the categoryService and productService
-    public CategoriesController(CategoryService categoryService,ProductService productService){
+    public CategorieController(CategoryService categoryService, ProductService productService){
         this.categoryService = categoryService;
         this.productService = productService;
     }

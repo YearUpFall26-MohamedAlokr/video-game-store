@@ -30,9 +30,11 @@ function showImageDetailForm(product, imageUrl)
 
 function loadHome()
 {
-    templateBuilder.build('home',{},'main')
+    templateBuilder.build('home', {}, 'main');
 
     productService.search();
+    productService.loadMaxPrice();
+
     categoryService.getAllCategories(loadCategories);
 }
 
@@ -105,14 +107,19 @@ function setMinPrice(control)
 
 function setMaxPrice(control)
 {
-    // const slider = document.getElementById("min-price");
-    const label = document.getElementById("max-price-display")
+    const label = document.getElementById("max-price-display");
+
     label.innerText = control.value;
 
-    const value = control.value != 200 ? control.value : "";
-    productService.addMaxPriceFilter(value)
-    productService.search();
+    const maxValue = Number(control.max);
+    const selectedValue = Number(control.value);
 
+    const value = selectedValue < maxValue
+        ? selectedValue
+        : "";
+
+    productService.addMaxPriceFilter(value);
+    productService.search();
 }
 
 function closeError(control)

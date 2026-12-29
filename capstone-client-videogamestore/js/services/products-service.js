@@ -37,9 +37,8 @@ class ProductService {
     }
 
     constructor() {
-
-        //load list of photos into memory
-        axios.get("./images/products/photos.json")
+        this.photosPromise = axios
+            .get("./images/products/photos.json?v=3")
             .then(response => {
                 this.photos = response.data;
             });
@@ -54,16 +53,19 @@ class ProductService {
         if(cat == 0) this.clearCategoryFilter();
         else this.filter.cat = cat;
     }
+
     addMinPriceFilter(price)
     {
         if(price == 0 || price == "") this.clearMinPriceFilter();
         else this.filter.minPrice = price;
     }
+
     addMaxPriceFilter(price)
     {
         if(price == 0 || price == "") this.clearMaxPriceFilter();
         else this.filter.maxPrice = price;
     }
+
     addSubcategoryFilter(subCategory)
     {
         if(subCategory == "") this.clearSubcategoryFilter();
@@ -74,25 +76,65 @@ class ProductService {
     {
         this.filter.cat = undefined;
     }
+
     clearMinPriceFilter()
     {
         this.filter.minPrice = undefined;
     }
+
     clearMaxPriceFilter()
     {
         this.filter.maxPrice = undefined;
     }
+
     clearSubcategoryFilter()
     {
         this.filter.subCategory = undefined;
+    }
+
+    loadMaxPrice()
+    {
+        axios.get(`${config.baseUrl}/products`)
+            .then(response => {
+
+                const products = response.data;
+
+                if (!Array.isArray(products) || products.length === 0) {
+                    return;
+                }
+
+                const highestPrice = Math.max(
+                    ...products.map(product => Number(product.price) || 0)
+                );
+
+                const maxPrice = Math.max(1, Math.ceil(highestPrice));
+
+                const slider = document.getElementById("max-price");
+                const label = document.getElementById("max-price-display");
+
+                if (slider) {
+                    slider.max = maxPrice;
+                    slider.value = maxPrice;
+                }
+
+                if (label) {
+                    label.innerText = maxPrice;
+                }
+            })
+            .catch(error => {
+                console.error("Failed to load maximum price", error);
+            });
     }
 
     search()
     {
         const url = `${config.baseUrl}/products${this.filter.queryString()}`;
 
-        axios.get(url)
-             .then(response => {
+        Promise.all([
+            this.photosPromise,
+            axios.get(url)
+        ])
+            .then(([, response]) => {
                  let data = {};
                  data.products = response.data;
 
@@ -135,9 +177,6 @@ class ProductService {
     }
 
 }
-
-
-
 
 
 document.addEventListener('DOMContentLoaded', () => {
