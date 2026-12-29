@@ -4,6 +4,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.yearup.models.Product;
 import org.yearup.models.ShoppingCart;
+import org.yearup.models.ShoppingCartItem;
 import org.yearup.models.User;
 import org.yearup.service.ShoppingCartService;
 import org.yearup.service.UserService;
@@ -60,16 +61,16 @@ public class ShoppingCartController
     // https://localhost:8080/cart/products/15  (15 is the productId to be updated)
     // the BODY should be a ShoppingCartItem - quantity is the only value that will be updated;
     // return the cart (200 OK)
-//    @PutMapping("/products/{productId}")
-//    public ResponseEntity<ShoppingCart> addProduct(@PathVariable int productId,Principal principal)
-//    {
-//        String userName = principal.getName();
-//        User user = userService.getByUserName(userName);
-//        int userId = user.getId();
-//        shoppingCartService.updateProduct(userId,productId);
-//        ShoppingCart cart = shoppingCartService.getByUserId(userId);
-//        return ResponseEntity.status(200).body(cart);
-//    }
+    @PutMapping("/products/{productId}")
+    public ResponseEntity<ShoppingCart> updateProduct(@PathVariable int productId, @RequestBody ShoppingCartItem shoppingCartItem, Principal principal)
+    {
+        String userName = principal.getName();
+        User user = userService.getByUserName(userName);
+        int userId = user.getId();
+        shoppingCartService.updateProduct(userId,productId,shoppingCartItem.getQuantity());
+        ShoppingCart cart = shoppingCartService.getByUserId(userId);
+        return ResponseEntity.ok(cart);
+    }
 
     // add a DELETE method to clear all products from the current users cart
     // https://localhost:8080/cart  - return the (now empty) cart so the front end can refresh it (200 OK)

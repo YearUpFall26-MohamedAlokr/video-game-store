@@ -1,7 +1,9 @@
 package org.yearup.service;
 
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.server.ResponseStatusException;
 import org.yearup.models.CartItem;
 import org.yearup.models.Product;
 import org.yearup.models.ShoppingCart;
@@ -56,6 +58,16 @@ public class ShoppingCartService
             cartItem.setQuantity(1);
             shoppingCartRepository.save(cartItem);
             }
+    }
+    public void updateProduct(int userId, int productId, int quantity)
+    {
+        CartItem item = shoppingCartRepository.findByUserIdAndProductId(userId, productId)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Product not found in cart"));
+        if (quantity < 1)
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Quantity must be greater than zero");
+
+        item.setQuantity(quantity);
+        shoppingCartRepository.save(item);
     }
     @Transactional
     public void deleteProducts(int userId){
