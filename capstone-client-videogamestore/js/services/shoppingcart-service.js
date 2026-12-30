@@ -96,6 +96,14 @@ class ShoppingCartService {
         cartHeader.appendChild(button)
 
         contentDiv.appendChild(cartHeader)
+
+        const checkoutButton = document.createElement("button");
+        checkoutButton.classList.add("btn", "btn-success");
+        checkoutButton.innerText = "Place Order";
+        checkoutButton.disabled = this.cart.items.length === 0;
+        checkoutButton.addEventListener("click", () => this.checkout());
+        cartHeader.appendChild(checkoutButton);
+
         main.appendChild(contentDiv);
 
         // let parent = document.getElementById("cart-item-list");
@@ -185,6 +193,127 @@ class ShoppingCartService {
 
         }
     }
+
+
+    checkout()
+    {
+        if (this.cart.items.length === 0) {
+            alert("Your cart is empty!");
+            return;
+        }
+
+        const url = `${config.baseUrl}/orders`;
+
+        axios.post(url)
+            .then(response => {
+
+                const orderId = response.data.orderId;
+
+                this.cart = {
+                    items: [],
+                    total: 0
+                };
+
+                this.updateCartDisplay();
+
+                this.showOrderConfirmation(orderId);
+            })
+            .catch(error => {
+                console.error("Checkout failed:", error);
+                alert("Failed to place order.");
+            });
+    }
+
+
+
+    async showOrderConfirmation(orderId)
+    {
+        try {
+            const response = await axios.get(
+                `${config.baseUrl}/orders/${orderId}`
+            );
+
+            const { order, items, total } = response.data;
+
+            const products = await Promise.all(
+                items.map(async item => {
+                    const response = await axios.get(
+                        `${config.baseUrl}/products/${item.productId}`
+                    );
+
+                    return {
+                        ...item,
+                        product: response.data
+                    };
+                })
+            );
+
+            const main = document.getElementById("main");
+            main.innerHTML = "";
+
+            const container = document.createElement("div");
+            container.classList.add("order-confirmation");
+
+            const title = document.createElement("h1");
+            title.innerText = "Order Placed Successfully!";
+            container.appendChild(title);
+
+            const date = document.createElement("p");
+            date.innerText =
+                `Order #${order.orderId} | ${new Date(order.date).toLocaleString()}`;
+            container.appendChild(date);
+
+            products.forEach(item => {
+
+                const itemDiv = document.createElement("div");
+                itemDiv.classList.add("order-item");
+
+                const image = document.createElement("img");
+                image.src = `./images/products/${item.product.imageUrl}`;
+                image.classList.add("order-product-image");
+
+                const details = document.createElement("div");
+
+                const name = document.createElement("h3");
+                name.innerText = item.product.name;
+
+                const quantity = document.createElement("p");
+                quantity.innerText = `Quantity: ${item.quantity}`;
+
+                const price = document.createElement("p");
+                price.innerText = `Price: $${Number(item.salesPrice).toFixed(2)}`;
+
+                details.appendChild(name);
+                details.appendChild(quantity);
+                details.appendChild(price);
+
+                itemDiv.appendChild(image);
+                itemDiv.appendChild(details);
+
+                container.appendChild(itemDiv);
+            });
+
+            const totalElement = document.createElement("h2");
+            totalElement.innerText = `Total: $${Number(total).toFixed(2)}`;
+            container.appendChild(totalElement);
+
+            const continueButton = document.createElement("button");
+            continueButton.classList.add("btn", "btn-primary");
+            continueButton.innerText = "Continue Shopping";
+
+            continueButton.addEventListener("click", () => {
+                window.location.reload();
+            });
+
+            container.appendChild(continueButton);
+            main.appendChild(container);
+
+        } catch (error) {
+            console.error("Failed to load order confirmation:", error);
+            alert("Order placed, but confirmation could not be loaded.");
+        }
+    }
+
 }
 
 
@@ -199,4 +328,11 @@ document.addEventListener('DOMContentLoaded', () => {
         cartService.loadCart();
     }
 
-});
+
+
+
+}
+
+
+
+);

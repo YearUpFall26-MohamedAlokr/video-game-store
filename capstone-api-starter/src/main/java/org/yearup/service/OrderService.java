@@ -9,6 +9,9 @@ import org.yearup.repository.OrderRepository;
 import org.yearup.repository.OrderLineItemRepository;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
 @Service
 public class OrderService {
@@ -62,5 +65,44 @@ public class OrderService {
 
         shoppingCartService.deleteProducts(userId);
         return order;
+    }
+
+    public List<Order> getOrdersByUserId(int userId)
+    {
+        return orderRepository.findByUserIdOrderByDateDesc(userId);
+    }
+
+    public Map<String, Object> getOrderDetails(int orderId, int userId)
+    {
+        Order order = orderRepository.findById(orderId)
+                .orElseThrow(() ->
+                        new ResponseStatusException(
+                                HttpStatus.NOT_FOUND,
+                                "Order not found"
+                        ));
+
+        if (order.getUserId() != userId)
+        {
+            throw new ResponseStatusException(
+                    HttpStatus.FORBIDDEN,
+                    "You cannot access this order"
+            );
+        }
+
+        List<OrderLineItem> items =
+                orderLineItemRepository.findByOrderId(orderId);
+
+        BigDecimal total = items.stream()
+                .map(item -> item.getSalesPrice()
+                        .multiply(BigDecimal.valueOf(item.getQuantity())))
+                .reduce(BigDecimal.ZERO, BigDecimal::add);
+
+        Map<String, Object> response = new HashMap<>();
+
+        response.put("order", order);
+        response.put("items", items);
+        response.put("total", total.add(order.getShippingAmount()));
+
+        return response;
     }
 }
