@@ -81,27 +81,42 @@ class UserService {
         templateBuilder.build('header', user, 'header-user');
     }
 
-    register (username, password, confirm)
+    register(username, password, confirm)
     {
+        if (!username || !password || !confirm) {
+            alert("Please fill in all fields.");
+            return;
+        }
+
+        if (password !== confirm) {
+            alert("Passwords do not match.");
+            return;
+        }
+
         const url = `${config.baseUrl}/register`;
+
         const register = {
             username: username,
             password: password,
             confirmPassword: confirm,
-            role: 'USER'
+            role: "USER"
         };
 
         axios.post(url, register)
-             .then(response => {
-                 console.log(response.data)
-             })
+            .then(response => {
+                hideSignup();
+
+                document.getElementById("signup-form").reset();
+
+                alert("Account created successfully! Please log in.");
+            })
             .catch(error => {
+                console.error("Registration failed:", error);
 
-                const data = {
-                    error: "User registration failed."
-                };
-
-                templateBuilder.append("error", data, "errors")
+                alert(
+                    error.response?.data?.message ||
+                    "Registration failed. Username may already exist."
+                );
             });
     }
 

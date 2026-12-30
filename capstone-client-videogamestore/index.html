@@ -37,6 +37,47 @@
 
     <section id="login"></section>
 
+    <div id="signup-container" class="signup-overlay" style="display:none;">
+        <div class="signup-modal">
+
+            <button type="button" class="signup-close" onclick="hideSignup()">
+                &times;
+            </button>
+
+            <h2>Create Account</h2>
+            <p>Join the game. Create your account today.</p>
+
+            <form id="signup-form">
+
+                <input
+                        type="text"
+                        id="signup-username"
+                        placeholder="Username"
+                        required
+                >
+
+                <input
+                        type="password"
+                        id="signup-password"
+                        placeholder="Password"
+                        required
+                >
+
+                <input
+                        type="password"
+                        id="signup-confirm"
+                        placeholder="Confirm Password"
+                        required
+                >
+
+                <button type="submit" class="btn btn-primary">
+                    Create Account
+                </button>
+
+            </form>
+        </div>
+    </div>
+
     <main id="main">
     </main>
 

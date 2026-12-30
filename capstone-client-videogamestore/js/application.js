@@ -133,3 +133,34 @@ document.addEventListener('DOMContentLoaded', () => {
 
     loadHome();
 });
+
+function showSignup()
+{
+    document.getElementById("login").innerHTML = "";
+    document.getElementById("signup-container").style.display = "flex";
+}
+
+function hideSignup()
+{
+    document.getElementById("signup-container").style.display = "none";
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    const signupForm = document.getElementById("signup-form");
+
+    signupForm.addEventListener("submit", event => {
+        event.preventDefault();
+
+        const username =
+            document.getElementById("signup-username").value.trim();
+
+        const password =
+            document.getElementById("signup-password").value;
+
+        const confirm =
+            document.getElementById("signup-confirm").value;
+
+        userService.register(username, password, confirm);
+    });
+});

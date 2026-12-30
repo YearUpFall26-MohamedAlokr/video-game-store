@@ -19,10 +19,14 @@
 {{#loggedout}}
 <div id="links">
     <img src="./images/logo.svg" alt="videogamestore logo">
-    <a href="#" onclick="loadHome()">Home</a>
+    <a href="#" onclick="loadHome();return false;">Home</a>
 </div>
 
 <div>
-    <a href="#"  onclick="showLoginForm();return false;">login</a>
+    <a href="#" onclick="showLoginForm();return false;">Login</a>
+
+    &nbsp; | &nbsp;
+
+    <a href="#" onclick="showSignup();return false;">Sign Up</a>
 </div>
 {{/loggedout}}
