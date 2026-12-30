@@ -94,6 +94,8 @@ class ProductService {
 
     loadMaxPrice()
     {
+        //add to load prices at the begining
+        console.log("loadMaxPrice is running");
         axios.get(`${config.baseUrl}/products`)
             .then(response => {
 
@@ -108,17 +110,21 @@ class ProductService {
                 );
 
                 const maxPrice = Math.max(1, Math.ceil(highestPrice));
+                const maxSlider = document.getElementById("max-price");
+                const minSlider = document.getElementById("min-price");
+                const maxLabel = document.getElementById("max-price-display");
 
-                const slider = document.getElementById("max-price");
-                const label = document.getElementById("max-price-display");
-
-                if (slider) {
-                    slider.max = maxPrice;
-                    slider.value = maxPrice;
+                if (maxSlider) {
+                    maxSlider.max = maxPrice;
+                    maxSlider.value = maxPrice;
                 }
 
-                if (label) {
-                    label.innerText = maxPrice;
+                if (minSlider) {
+                    minSlider.max = maxPrice;
+                }
+
+                if (maxLabel) {
+                    maxLabel.innerText = maxPrice;
                 }
             })
             .catch(error => {

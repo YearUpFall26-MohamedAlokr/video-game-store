@@ -2,7 +2,6 @@ package org.yearup.controllers;
 
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-import org.yearup.models.Product;
 import org.yearup.models.ShoppingCart;
 import org.yearup.models.ShoppingCartItem;
 import org.yearup.models.User;
@@ -38,7 +37,7 @@ public class ShoppingCartController
         int userId = user.getId();
 
         // use the shoppingCartService to get all items in the cart and return the cart
-        return shoppingCartService.getByUserId(userId);
+        return shoppingCartService.getCartByUserId(userId);
     }
 
     // add a POST method to add a product to the cart - the url should be
@@ -51,7 +50,7 @@ public class ShoppingCartController
         User user = userService.getByUserName(userName);
         int userId = user.getId();
         shoppingCartService.addProduct(userId,productId);
-        ShoppingCart cart = shoppingCartService.getByUserId(userId);
+        ShoppingCart cart = shoppingCartService.getCartByUserId(userId);
         return ResponseEntity.status(201).body(cart);
     }
 
@@ -70,7 +69,7 @@ public class ShoppingCartController
         User user = userService.getByUserName(userName);
         int userId = user.getId();
         shoppingCartService.updateProduct(userId,productId,shoppingCartItem.getQuantity());
-        ShoppingCart cart = shoppingCartService.getByUserId(userId);
+        ShoppingCart cart = shoppingCartService.getCartByUserId(userId);
         return ResponseEntity.ok(cart);
     }
 
@@ -83,7 +82,7 @@ public class ShoppingCartController
         User user = userService.getByUserName(userName);
         int userId = user.getId();
         shoppingCartService.deleteProducts(userId);
-        ShoppingCart cart = shoppingCartService.getByUserId(userId);
-        return ResponseEntity.status(200).body(shoppingCartService.getByUserId(userId));
+        ShoppingCart cart = shoppingCartService.getCartByUserId(userId);
+        return ResponseEntity.status(200).body(shoppingCartService.getCartByUserId(userId));
     }
 }

@@ -32,7 +32,7 @@ public class OrderService {
     @Transactional
     public Order checkout(int userId)
     {
-        ShoppingCart cart = shoppingCartService.getByUserId(userId);
+        ShoppingCart cart = shoppingCartService.getCartByUserId(userId);
         if (cart.getItems().isEmpty())
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Cannot checkout with an empty cart");
 

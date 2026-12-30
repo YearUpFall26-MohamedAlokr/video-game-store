@@ -1,7 +1,50 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="ChangeListManager">
-    <list default="true" id="8854e6e7-85de-4432-9679-5f4e11fcc474" name="Changes" comment="" />
+    <list default="true" id="8854e6e7-85de-4432-9679-5f4e11fcc474" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/images/products/age-empires-4.jpg" beforeDir="false" afterPath="$PROJECT_DIR$/images/products/age-empires-4.jpg" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/images/products/among-us.jpg" beforeDir="false" afterPath="$PROJECT_DIR$/images/products/among-us.jpg" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/images/products/animal-crossing.jpg" beforeDir="false" afterPath="$PROJECT_DIR$/images/products/animal-crossing.jpg" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/images/products/apex-legends.jpg" beforeDir="false" afterPath="$PROJECT_DIR$/images/products/apex-legends.jpg" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/images/products/baldurs-gate-3.jpg" beforeDir="false" afterPath="$PROJECT_DIR$/images/products/baldurs-gate-3.jpg" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/images/products/cities-skylines.jpg" beforeDir="false" afterPath="$PROJECT_DIR$/images/products/cities-skylines.jpg" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/images/products/cod-mw3.jpg" beforeDir="false" afterPath="$PROJECT_DIR$/images/products/cod-mw3.jpg" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/images/products/cyberpunk-2077.jpg" beforeDir="false" afterPath="$PROJECT_DIR$/images/products/cyberpunk-2077.jpg" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/images/products/diablo-4.jpg" beforeDir="false" afterPath="$PROJECT_DIR$/images/products/diablo-4.jpg" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/images/products/elden-ring.jpg" beforeDir="false" afterPath="$PROJECT_DIR$/images/products/elden-ring.jpg" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/images/products/elgato-streamdeck.jpg" beforeDir="false" afterPath="$PROJECT_DIR$/images/products/elgato-streamdeck.jpg" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/images/products/fifa-24.jpg" beforeDir="false" afterPath="$PROJECT_DIR$/images/products/fifa-24.jpg" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/images/products/fortnite.jpg" beforeDir="false" afterPath="$PROJECT_DIR$/images/products/fortnite.jpg" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/images/products/forza-horizon-5.jpg" beforeDir="false" afterPath="$PROJECT_DIR$/images/products/forza-horizon-5.jpg" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/images/products/gears-5.jpg" beforeDir="false" afterPath="$PROJECT_DIR$/images/products/gears-5.jpg" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/images/products/god-of-war.jpg" beforeDir="false" afterPath="$PROJECT_DIR$/images/products/god-of-war.jpg" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/images/products/halo-infinite.jpg" beforeDir="false" afterPath="$PROJECT_DIR$/images/products/halo-infinite.jpg" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/images/products/hogwarts-legacy.jpg" beforeDir="false" afterPath="$PROJECT_DIR$/images/products/hogwarts-legacy.jpg" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/images/products/horizon-forbidden.jpg" beforeDir="false" afterPath="$PROJECT_DIR$/images/products/horizon-forbidden.jpg" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/images/products/last-of-us-2.jpg" beforeDir="false" afterPath="$PROJECT_DIR$/images/products/last-of-us-2.jpg" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/images/products/mario-kart-8.jpg" beforeDir="false" afterPath="$PROJECT_DIR$/images/products/mario-kart-8.jpg" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/images/products/mario-odyssey.jpg" beforeDir="false" afterPath="$PROJECT_DIR$/images/products/mario-odyssey.jpg" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/images/products/metroid-dread.jpg" beforeDir="false" afterPath="$PROJECT_DIR$/images/products/metroid-dread.jpg" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/images/products/minecraft.jpg" beforeDir="false" afterPath="$PROJECT_DIR$/images/products/minecraft.jpg" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/images/products/ps5-charging-station.jpg" beforeDir="false" afterPath="$PROJECT_DIR$/images/products/ps5-charging-station.jpg" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/images/products/ps5-controller.jpg" beforeDir="false" afterPath="$PROJECT_DIR$/images/products/ps5-controller.jpg" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/images/products/razer-mouse.jpg" beforeDir="false" afterPath="$PROJECT_DIR$/images/products/razer-mouse.jpg" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/images/products/rdr2.jpg" beforeDir="false" afterPath="$PROJECT_DIR$/images/products/rdr2.jpg" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/images/products/re4-remake.jpg" beforeDir="false" afterPath="$PROJECT_DIR$/images/products/re4-remake.jpg" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/images/products/spiderman-miles.jpg" beforeDir="false" afterPath="$PROJECT_DIR$/images/products/spiderman-miles.jpg" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/images/products/stardew-valley.jpg" beforeDir="false" afterPath="$PROJECT_DIR$/images/products/stardew-valley.jpg" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/images/products/starfield.jpg" beforeDir="false" afterPath="$PROJECT_DIR$/images/products/starfield.jpg" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/images/products/steelseries-headset.jpg" beforeDir="false" afterPath="$PROJECT_DIR$/images/products/steelseries-headset.jpg" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/images/products/street-fighter-6.jpg" beforeDir="false" afterPath="$PROJECT_DIR$/images/products/street-fighter-6.jpg" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/images/products/switch-pro-controller.jpg" beforeDir="false" afterPath="$PROJECT_DIR$/images/products/switch-pro-controller.jpg" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/images/products/total-war-wh3.jpg" beforeDir="false" afterPath="$PROJECT_DIR$/images/products/total-war-wh3.jpg" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/images/products/witcher-3.jpg" beforeDir="false" afterPath="$PROJECT_DIR$/images/products/witcher-3.jpg" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/images/products/xbox-controller.jpg" beforeDir="false" afterPath="$PROJECT_DIR$/images/products/xbox-controller.jpg" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/images/products/xbox-cooling-stand.jpg" beforeDir="false" afterPath="$PROJECT_DIR$/images/products/xbox-cooling-stand.jpg" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/images/products/xl-mousepad.jpg" beforeDir="false" afterPath="$PROJECT_DIR$/images/products/xl-mousepad.jpg" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/images/products/zelda-botw.jpg" beforeDir="false" afterPath="$PROJECT_DIR$/images/products/zelda-botw.jpg" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -24,6 +67,7 @@
     "JavaScript Debug.index.html.executor": "Run",
     "ModuleVcsDetector.initialDetectionPerformed": "true",
     "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
     "RunOnceActivity.typescript.service.memoryLimit.init": "true",
     "codeWithMe.voiceChat.enabledByDefault": "false",
     "git-widget-placeholder": "master",

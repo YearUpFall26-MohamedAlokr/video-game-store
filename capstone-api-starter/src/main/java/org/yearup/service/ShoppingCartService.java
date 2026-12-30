@@ -2,7 +2,6 @@ package org.yearup.service;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
-import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.server.ResponseStatusException;
 import org.yearup.models.CartItem;
 import org.yearup.models.Product;
@@ -11,7 +10,6 @@ import org.yearup.models.ShoppingCartItem;
 import org.yearup.repository.ShoppingCartRepository;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.security.Principal;
 import java.util.List;
 import java.util.Optional;
 
@@ -28,7 +26,7 @@ public class ShoppingCartService
         this.productService = productService;
     }
 
-    public ShoppingCart getByUserId(int userId)
+    public ShoppingCart getCartByUserId(int userId)
     {
         // load the user's cart rows, look up each product, and build the ShoppingCart
         ShoppingCart cart = new ShoppingCart();
